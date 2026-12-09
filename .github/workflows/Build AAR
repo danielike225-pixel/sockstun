@@ -1,0 +1,17 @@
+name: Build AAR
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build
+        run: ./gradlew tun2socks:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tun2socks-aar
+          path: '**/build/outputs/aar/*.aar'
